@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0e103c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .top-link {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .top-link a {
+      color: #b0b0ff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .card {
+      background-color: #131646;
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      text-align: left;
+      font-weight: bold;
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #ccc;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      background-color: #1b1f49;
+      border: none;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 18px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(to right, #7f00ff, #e100ff);
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      opacity: 0.95;
+    }
+
+    .forgot-password {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .messages {
+      margin-bottom: 15px;
+      padding: 10px;
+      background-color: #ffdddd;
+      color: black;
+      border-left: 4px solid #f44336;
+      border-radius: 5px;
+    }
+
+    a {
+      color: #b0b0ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-link">
+    <a href="{% url 'login' %}">Login &rarr;</a>
+  </div>
+
+  <div class="card">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="messages">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <h2>Registro</h2>
+    <p class="subtitle">Protegido con hash, sal y HMAC para tu seguridad :)</p>
+
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endfor %}
+      <button type="submit">Registrar</button>
+    </form>
+
+    <div class="forgot-password">
+      ¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a>
+    </div>
+  </div>
+
+</body>
+</html>
